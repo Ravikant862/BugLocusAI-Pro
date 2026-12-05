@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081a22">
+  <title>Sign in | BugLocus</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <section class="product-panel" aria-label="BugLocus product overview">
+      <a class="logo" href="{{ url_for('auth.login') }}" aria-label="BugLocus home"><span class="logo-mark">⌘</span>Bug<span>Locus</span></a>
+
+      <div class="product-copy">
+        <p class="eyebrow"><i></i>AI-Powered code security</p>
+        <h1>Ship with confidence,<br><em>not crossed fingers.</em></h1>
+        <p class="lead">Your intelligent security workspace for finding vulnerabilities, understanding risk, and fixing code before it reaches production.</p>
+      </div>
+
+      <div class="workspace-preview" aria-hidden="true">
+        <div class="preview-top">
+          <div class="dots"><b></b><b></b><b></b></div>
+          <span>payments.py</span>
+          <small><i></i> Scan complete</small>
+        </div>
+
+        <div class="preview-body">
+          <div class="editor">
+            <span class="dim">12</span><code><b>def</b> process_payment(amount, user):</code>
+            <span class="dim">13</span><code>&nbsp;&nbsp;<b>if</b> user.is_verified:</code>
+            <span class="dim">14</span><code class="risk">&nbsp;&nbsp;&nbsp;&nbsp;<b>return</b> charge(amount)</code>
+            <span class="dim">15</span><code>&nbsp;</code>
+            <span class="dim">16</span><code><b>process_payment</b>(request.amount, user)</code>
+          </div>
+
+          <aside>
+            <p>1 finding</p>
+            <strong>Missing authorization check</strong>
+            <span>High severity · line 14</span>
+            <button>View suggested fix <b>→</b></button>
+          </aside>
+        </div>
+      </div>
+
+      <div class="trust-row">
+        <span>Trusted developer security</span>
+        <b>AST analysis</b>
+        <b>AI fixes</b>
+        <b>Regression tests</b>
+      </div>
+    </section>
+
+    <section class="login-panel">
+      <div class="login-wrap">
+        <div class="mobile-logo">
+          <span class="logo-mark">⌘</span>Bug<span>Locus</span>
+        </div>
+
+        <div class="login-heading">
+          <p class="eyebrow">Welcome back</p>
+          <h2>Sign in to BugLocus</h2>
+          <p>Enter your details to access your workspace.</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="flash {{ category }}" role="alert">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form method="POST" autocomplete="on" id="loginForm">
+          <label class="field">
+            Work email
+            <input id="email" name="email" type="email"
+              value="{{ email|default('') }}"
+              placeholder="you@company.com"
+              autocomplete="email"
+              required>
+          </label>
+
+          <label class="field">
+            Password
+            <span class="password-box">
+              <input id="password" name="password" type="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required>
+              <button class="toggle-pass" type="button"
+                data-target="password"
+                aria-label="Show password">
+                <span aria-hidden="true">◉</span>
+              </button>
+            </span>
+          </label>
+
+          <div class="form-options">
+            <label class="remember">
+              <input type="checkbox" name="remember">
+              <span></span>
+              Keep me signed in
+            </label>
+            <a href="#">Forgot password?</a>
+          </div>
+
+          <button id="loginButton" class="submit" type="submit">
+            <span class="button-text">Sign in to workspace</span>
+            <span class="button-loader" aria-hidden="true"></span>
+            <b class="button-arrow">→</b>
+          </button>
+        </form>
+
+        <p class="signup">
+          New to BugLocus?
+          <a href="{{ url_for('auth.signup') }}">Create an account <span>↗</span></a>
+        </p>
+
+        <p class="security-note"><span>⌁</span> Protected with enterprise-grade encryption</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+</body>
+</html>
